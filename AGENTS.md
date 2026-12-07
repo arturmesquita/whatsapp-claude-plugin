@@ -15,7 +15,7 @@ claude.com/plugins.
 - **Runtime:** Bun — TypeScript runs directly. No build step.
 - **Deps (only 4 — no new dependencies without the user's explicit approval):**
   `@modelcontextprotocol/sdk`, `@whiskeysockets/baileys@7.0.0-rc14`,
-  `@inquirer/prompts`, `zod`
+  `@inquirer/prompts`, `zod` (plus the `@types/bun` dev dependency, types only)
   (2 connection payload fields are patched by `patch-baileys.mjs` via postinstall;
   rc12 brought the upstream message-spoofing and Noise initialization fixes; rc14
   is the first release whose spoofing guard still accepts the phone's own sync).
@@ -37,7 +37,9 @@ trunk fmt       # format
 resolves and emits, it does not check types, so an out-of-scope or misspelled
 identifier bundles happily and tells you nothing. Use `tsc` directly. This repo
 has no `tsconfig.json` and no local `typescript` dependency, so pass the options
-on the command line (verified 2026-09-08: exit 0, no errors):
+on the command line. The `@types/bun` dev dependency supplies the `Bun` global and
+`import.meta.dir` types; without it this fails with TS2867/TS2339 (verified
+2026-12-07: exit 0, no errors):
 
 ```bash
 bunx --bun typescript@5 --noEmit --skipLibCheck \

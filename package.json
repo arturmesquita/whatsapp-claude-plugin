@@ -13,5 +13,8 @@
     "start": "bun install --no-summary && bun server.ts",
     "postinstall": "node patch-baileys.mjs"
   },
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "@types/bun": "^1.4.5"
+  }
 }

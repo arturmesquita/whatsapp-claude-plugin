@@ -57,6 +57,12 @@ if (!isStaticMode()) {
   // latest.
   const CHANGELOG: { version: string; notes: string[] }[] = [
     {
+      version: "0.33.6",
+      notes: [
+        "Dev only: adds Bun type definitions so the type check passes again. No runtime change.",
+      ],
+    },
+    {
       version: "0.33.5",
       notes: [
         "Linked device: retries another client version if WhatsApp rejects login with 405.",
